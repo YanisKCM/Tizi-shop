@@ -1,0 +1,577 @@
+/* ===========================
+   COMMIX ORDER FORM
+   Design tokens + composants
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* Couleurs */
+  --color-bg: #F5F8FA;
+  --color-surface: #FFFFFF;
+  --color-text: #1F2937;
+  --color-text-muted: #6B7280;
+  --color-input-bg: #F3F5F7;
+  --color-primary-start: #11B7E8;
+  --color-primary-end: #18D6C3;
+  --color-error: #E11D48;
+  --color-error-bg: #FEF2F2;
+  --color-success: #18D6C3;
+
+  /* Rayons & ombres */
+  --radius-lg: 30px;
+  --radius-md: 18px;
+  --shadow-card: 0 8px 25px rgba(0, 0, 0, .08);
+  --shadow-btn: 0 8px 20px rgba(17, 183, 232, .35);
+
+  /* Rythme */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 25px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  direction: rtl;
+  color: var(--color-text);
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ---------- En-tête du site (boutique) ---------- */
+
+.site-header {
+  background: var(--color-surface);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  background: #EAFDFC;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.brand-name {
+    font-size: 60px;
+    font-weight: 700;
+    color: #7df7f9; /* Bleu */
+    font-family: Arial, sans-serif;
+}
+
+.delivery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-input-bg);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.delivery-chip i {
+  color: var(--color-primary-end);
+}
+
+/* ---------- Bannière d'accueil ---------- */
+
+.hero {
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  text-align: center;
+  padding: 50px 20px;
+  color: white;
+}
+
+.hero-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  opacity: .95;
+}
+
+/* ---------- Conteneur large (boutique) ---------- */
+
+.shop-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.section-heading h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.section-heading p {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+/* ---------- Grille produits ---------- */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.product-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--color-input-bg);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(17, 183, 232, .3);
+}
+
+.product-info {
+  padding: var(--space-3);
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  min-height: 44px;
+}
+
+.price-tag {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--color-primary-end);
+  margin-bottom: var(--space-3);
+}
+
+.buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  box-shadow: var(--shadow-btn);
+  transition: .25s;
+}
+
+.buy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(17, 183, 232, .45);
+}
+
+/* ---------- Pied de page du site ---------- */
+
+.site-footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* ---------- Lien retour (page de paiement) ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.back-link:hover {
+  color: var(--color-primary-end);
+}
+
+/* ---------- Résumé du produit (page de paiement) ---------- */
+
+.product-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.product-summary-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.product-summary-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 2px 0 6px;
+}
+
+/* ---------- En-tête de page ---------- */
+
+.page-header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Cartes ---------- */
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-card);
+  transition: transform .3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- En-tête de carte ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.header-text h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.step {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: var(--color-primary-end);
+  margin-bottom: 2px;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  background: #EAFDFC;
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 5px 12px rgba(24, 214, 195, .25);
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  color: white;
+  font-size: 28px;
+  box-shadow: 0 5px 12px rgba(24, 214, 195, .35);
+  flex-shrink: 0;
+}
+
+/* ---------- Champs ---------- */
+
+.field {
+  margin-bottom: var(--space-3);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.optional {
+  font-weight: 400;
+  color: #9CA3AF;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 2px solid transparent;
+  outline: none;
+  background: var(--color-input-bg);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 18px;
+  color: var(--color-text);
+  transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: #fff;
+  border-color: var(--color-primary-end);
+  box-shadow: 0 0 10px rgba(24, 214, 195, .25);
+}
+
+/* état d'erreur */
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.error-message {
+  display: block;
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error);
+  margin-top: 6px;
+}
+
+textarea {
+  height: 110px;
+  resize: none;
+}
+
+/* ---------- Select ---------- */
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' fill='%2318D6C3' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 18px center;
+}
+
+/* ---------- Bouton ---------- */
+
+button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
+  box-shadow: var(--shadow-btn);
+  transition: .25s;
+}
+
+.btn-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(17, 183, 232, .45);
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(24, 214, 195, .5);
+  outline-offset: 2px;
+}
+
+/* ---------- Message d'état ---------- */
+
+.form-status {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+.form-status.success {
+  color: var(--color-success);
+}
+
+.form-status.error {
+  color: var(--color-error);
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 500px) {
+  .container {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .header-text h2 {
+    font-size: 19px;
+  }
+
+  .logo,
+  .icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button {
+    font-size: 18px;
+  }
+
+  .hero {
+    padding: 36px 16px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+
+  .shop-container {
+    padding: 28px 16px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .delivery-chip span {
+    display: none;
+  }
+}

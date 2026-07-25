@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tizi-Shop - أدخل معلوماتك وعنوان التسليم لتأكيد طلبك">
+
+  <title>Tizi-Shop - تأكيد الطلب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <a href="index.html" class="back-link">
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      الرجوع للمتجر
+    </a>
+
+    <header class="page-header">
+      <h1 class="title">تفاصيل الطلب</h1>
+      <p class="subtitle">أدخل معلوماتك وسنتواصل معك لتأكيد الطلب</p>
+    </header>
+
+    <!-- Résumé du produit choisi (rempli par script.js si disponible) -->
+    <section class="card product-summary" id="productSummary" hidden>
+      <img src="" alt="" class="product-summary-image" id="summaryImage">
+      <div class="product-summary-info">
+        <span class="step">المنتج المختار</span>
+        <h2 id="summaryName"></h2>
+        <span class="price-tag" id="summaryPrice"></span>
+      </div>
+    </section>
+
+    <form id="orderForm" novalidate>
+
+      <!-- Informations client -->
+      <section class="card" aria-labelledby="customer-heading">
+        <div class="header">
+          <img src="logo.png" alt="شعار Tizi-Shop" class="logo" onerror="this.style.display='none'">
+          <div class="header-text">
+            <span class="step">الخطوة ١</span>
+            <h2 id="customer-heading">معلومات العميل</h2>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customerName">الاسم الكامل</label>
+          <input type="text" id="customerName" name="customerName" placeholder="مثال: أحمد بلقاسم" autocomplete="name" required>
+          <span class="error-message" id="customerName-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone1">رقم الهاتف</label>
+          <input type="tel" id="phone1" name="phone1" placeholder="0555 12 34 56" inputmode="numeric" autocomplete="tel" required>
+          <span class="error-message" id="phone1-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone2">رقم هاتف إضافي <span class="optional">(اختياري)</span></label>
+          <input type="tel" id="phone2" name="phone2" placeholder="0555 12 34 56" inputmode="numeric" autocomplete="tel">
+          <span class="error-message" id="phone2-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="note">ملاحظة <span class="optional">(اختياري)</span></label>
+          <textarea id="note" name="note" placeholder="أي تفاصيل إضافية عن الطلب..."></textarea>
+        </div>
+      </section>
+
+      <!-- Adresse de livraison -->
+      <section class="card" aria-labelledby="delivery-heading">
+        <div class="header">
+          <div class="icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></div>
+          <div class="header-text">
+            <span class="step">الخطوة ٢</span>
+            <h2 id="delivery-heading">عنوان التسليم</h2>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="deliveryMethod">طريقة التوصيل</label>
+          <select id="deliveryMethod" name="deliveryMethod" required>
+            <option value="" disabled selected>اختر طريقة التوصيل</option>
+            <option value="home">إلى المنزل</option>
+            <option value="office">إلى المكتب</option>
+          </select>
+          <span class="error-message" id="deliveryMethod-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="wilaya">الولاية</label>
+          <select id="wilaya" name="wilaya" required>
+            <option value="" disabled selected>اختر الولاية</option>
+          </select>
+          <span class="error-message" id="wilaya-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="commune">البلدية</label>
+          <select id="commune" name="commune" required disabled>
+            <option value="" disabled selected>اختر الولاية أولاً</option>
+          </select>
+          <span class="error-message" id="commune-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="address">العنوان الكامل</label>
+          <input type="text" id="address" name="address" placeholder="الحي، الشارع، رقم المنزل..." autocomplete="street-address" required>
+          <span class="error-message" id="address-error"></span>
+        </div>
+      </section>
+
+      <button type="submit" id="submitBtn">
+        <span class="btn-content">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          إرسال الطلب
+        </span>
+      </button>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+
+  <script src="wilayas-data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
